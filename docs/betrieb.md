@@ -6,12 +6,12 @@ Installation, Upgrade, Backup, Restore, Master-Key-Rotation und Notfallverfahren
 
 | Komponente | Zweck |
 | --- | --- |
-| Image `confsafe-ui` | Ein Image für drei Rollen: `web` (Apache, Port 80), `queue` (Mails, Benachrichtigungen), `scheduler` (Ablauf-Hinweise, Aufräumen) |
+| Image `ghcr.io/powie/confsafe` | Ein Image für drei Rollen: `web` (Apache, Port 80), `queue` (Mails, Benachrichtigungen), `scheduler` (Ablauf-Hinweise, Aufräumen) |
 | MariaDB 11.4 | Standard-Datenbank (andere Laravel-Datenbanken erst nach Kompatibilitätsprüfung) |
 | Reverse Proxy | Terminiert TLS vor dem Container (z. B. Traefik, nginx, Caddy) |
 | CLI `confsafe` | Liest Objekte in Pipelines über die Read-only-API |
 
-Images werden mit Versionsnummer veröffentlicht (`confsafe-ui:1.2.3`); `latest` ist nur eine bewegliche Markierung und sollte im Betrieb nicht verwendet werden.
+Images werden mit Versionsnummer veröffentlicht (`ghcr.io/powie/confsafe:1.2.3`, Tag `v1.2.3` im Repository); `latest` ist nur eine bewegliche Markierung und sollte im Betrieb nicht verwendet werden.
 
 ## Schlüssel
 
