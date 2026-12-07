@@ -36,6 +36,8 @@
     .nav-links { display: flex; gap: 30px; align-items: center; font-size: 14px; }
     .nav-links a { color: var(--muted); text-decoration: none; }
     .nav-links a:hover { color: var(--blue); }
+    .nav-github { display: inline-flex; align-items: center; gap: 7px; }
+    .nav-github svg { width: 16px; height: 16px; }
     .nav-cta { padding: 10px 15px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink) !important; font-weight: 650; }
     .hero { padding: 82px 0 78px; display: grid; grid-template-columns: 1.02fr .98fr; gap: 70px; align-items: center; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 22px; color: var(--blue); font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
@@ -141,6 +143,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#features">Features</a>
         <a href="#quickstart">Quick start</a>
+        <a class="nav-github" href="https://github.com/powie/confsafe" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
         <a class="nav-cta" href="#quickstart">Get started <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -154,9 +157,9 @@
         <p class="hero-copy">CONFSAFE gives your team one secure place for application settings, credentials, keys, and config files — organized by project and environment, ready when your pipeline needs them.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#quickstart">See how to get started <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="button button-plain" href="#features">Explore features</a>
+          <a class="button button-plain" href="https://github.com/powie/confsafe" target="_blank" rel="noopener noreferrer">View on GitHub</a>
         </div>
-        <div class="hero-note"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16.5 5v4.4c0 4.2-2.8 6.8-6.5 8.1-3.7-1.3-6.5-3.9-6.5-8.1V5L10 2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.3 9.9 1.8 1.8 3.7-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Self-hosted · Encrypted at rest · Read-only pipeline access</div>
+        <div class="hero-note"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16.5 5v4.4c0 4.2-2.8 6.8-6.5 8.1-3.7-1.3-6.5-3.9-6.5-8.1V5L10 2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.3 9.9 1.8 1.8 3.7-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Open source (AGPL-3.0) · Self-hosted · Encrypted at rest · Read-only pipeline access</div>
       </div>
       <div class="visual" aria-label="Illustration of a project's secure configuration objects">
         <div class="console">
@@ -188,7 +191,7 @@
           <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M10 13a5 5 0 0 0 7.1 0l2.1-2.1a5 5 0 0 0-7.1-7.1L11 5m3 6a5 5 0 0 0-7.1 0l-2.1 2.1a5 5 0 1 0 7.1 7.1L13 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Scoped, read-only tokens</h3><p>Give a project or one environment its own revocable token for API and CLI access. Token values are shown once.</p></article>
           <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4zM8 9h8m-8 3h8m-8 3h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>One-step secret sharing</h3><p>Create a time-limited, one-time link to share a text secret. The link expires or is consumed after it is opened.</p></article>
           <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Audit trail</h3><p>Keep a record of changes and API access so activity can be traced to users, tokens, and projects.</p></article>
-          <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Self-hosted by design</h3><p>Run CONFSAFE in your own Docker environment and keep control of the service and its encryption key.</p></article>
+          <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Open source &amp; self-hosted</h3><p>Free under the AGPL-3.0, the CLI under Apache 2.0. Run CONFSAFE in your own Docker environment and keep control of the service and its encryption key.</p></article>
         </div>
       </div>
     </section>
@@ -202,21 +205,23 @@
 
     <section class="section how" id="quickstart" aria-labelledby="quickstart-title">
       <div class="wrap flow">
-        <div class="how-intro"><p class="section-kicker">Minimal quick start</p><h2 id="quickstart-title">Up and running<br>in a few steps.</h2><p>Start the self-hosted stack, create an administrator, then let your pipeline read only what it needs.</p></div>
+        <div class="how-intro"><p class="section-kicker">Minimal quick start</p><h2 id="quickstart-title">Up and running<br>in a few steps.</h2><p>Run the published image with Docker Compose, create an administrator, then let your pipeline read only what it needs. Details are in the <a href="https://github.com/powie/confsafe/blob/main/docs/betrieb.md" target="_blank" rel="noopener noreferrer">operations guide</a>.</p></div>
         <div class="steps">
-          <article class="step"><div class="step-number">01</div><div><h3>Start CONFSAFE</h3><p>Launch the Docker Compose stack from the project directory.</p><div class="code">docker compose up -d</div></div></article>
-          <article class="step"><div class="step-number">02</div><div><h3>Prepare the database</h3><p>Apply the database migrations once the application is running.</p><div class="code">docker compose exec app php artisan migrate</div></div></article>
-          <article class="step"><div class="step-number">03</div><div><h3>Create the first administrator</h3><p>Set up the initial super admin account and sign in to the web UI.</p><div class="code">docker compose exec app php artisan confsafe:create-super-admin</div></div></article>
-          <article class="step"><div class="step-number">04</div><div><h3>Add a project and its values</h3><p>Create a project, add environments, then store secrets, parameters, keys, or config files. Generate a read-only token for the required scope.</p></div></article>
-          <article class="step"><div class="step-number">05</div><div><h3>Read values in your pipeline</h3><p>Set the server URL and token as protected CI variables, then use the CLI.</p><div class="code"><span># Fetch a value</span><br>confsafe get storefront.prod.DB_PASSWORD<br><br><span># Resolve placeholders in a file</span><br>confsafe parse storefront.envfile .env --env prod --strict</div></div></article>
+          <article class="step"><div class="step-number">01</div><div><h3>Get the deployment files</h3><p>The <code>deploy/</code> directory holds a Compose file for the app, queue worker, scheduler and MariaDB.</p><div class="code">git clone https://github.com/powie/confsafe.git<br>cd confsafe/deploy &amp;&amp; cp .env.example .env</div></div></article>
+          <article class="step"><div class="step-number">02</div><div><h3>Configure and generate the keys</h3><p>Set the version, <code>APP_URL</code>, database password and mail server in <code>.env</code>, and generate both keys. Keep them separate from your database backups.</p><div class="code"><span># APP_KEY</span><br>docker run --rm ghcr.io/powie/confsafe php artisan key:generate --show<br><br><span># CONFSAFE_MASTER_KEY</span><br>docker run --rm ghcr.io/powie/confsafe php artisan confsafe:generate-master-key</div></div></article>
+          <article class="step"><div class="step-number">03</div><div><h3>Start CONFSAFE</h3><p>Migrations run automatically on start. Put a TLS-terminating reverse proxy in front of port 8080.</p><div class="code">docker compose up -d</div></div></article>
+          <article class="step"><div class="step-number">04</div><div><h3>Create the first administrator</h3><p>Set up the initial super admin account and sign in to the web UI.</p><div class="code">docker compose exec app php artisan confsafe:create-super-admin</div></div></article>
+          <article class="step"><div class="step-number">05</div><div><h3>Add a project and its values</h3><p>Create a project, add environments, then store secrets, parameters, keys, or config files. Generate a read-only token for the required scope.</p></div></article>
+          <article class="step"><div class="step-number">06</div><div><h3>Read values in your pipeline</h3><p>Set the server URL and token as protected CI variables, install the CLI from your server, then use it.</p><div class="code"><span># Install the CLI matching your server</span><br>curl -fsSL "$CONFSAFE_URL/cli/install.sh" | sh<br><br><span># Fetch a value</span><br>confsafe get storefront.prod.DB_PASSWORD<br><br><span># Resolve placeholders in a file</span><br>confsafe parse storefront.envfile .env --env prod --strict</div></div></article>
         </div>
       </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
-        <div class="contact-copy"><p class="section-kicker">Contact</p><h2 id="contact-title">Let’s talk CONFSAFE.</h2><p>Questions, feedback, or ideas? Get in touch with us.</p></div>
+        <div class="contact-copy"><p class="section-kicker">Contact</p><h2 id="contact-title">Let’s talk CONFSAFE.</h2><p>Questions, feedback, or ideas? Get in touch with us, or open an issue on GitHub. Please report security issues privately as described in our <a href="https://github.com/powie/confsafe/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">security policy</a>.</p></div>
         <div class="contact-links">
+          <a class="contact-link" href="https://github.com/powie/confsafe/issues" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Issues on GitHub</a>
           <a class="contact-link" href="https://discord.powie.de" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 5.5a17 17 0 0 0-4.2-1.3l-.5 1a15.5 15.5 0 0 0-5.6 0l-.5-1a17 17 0 0 0-4.2 1.3C1.8 9.3 1.1 13 1.5 16.7a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 11 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.5-4.3-.8-8-3-11.2ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z" fill="currentColor"/></svg>Join us on Discord</a>
           <a class="contact-link" href="mailto:confsafe@powie.de"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>confsafe@powie.de</a>
           <a class="contact-link" href="https://powie.de" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z" stroke="currentColor" stroke-width="1.5"/></svg>Developer · powie.de</a>
@@ -226,7 +231,7 @@
   </main>
 
   <footer>
-    <div class="wrap footer-inner"><span class="footer-brand">CONFSAFE</span><span>Secure configuration management for the workflows you run.</span><span>Self-hosted · Open to your stack</span></div>
+    <div class="wrap footer-inner"><span class="footer-brand">CONFSAFE</span><span>Secure configuration management for the workflows you run.</span><span>Open source under the <a href="https://github.com/powie/confsafe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a> · <a href="https://github.com/powie/confsafe" target="_blank" rel="noopener noreferrer">GitHub</a></span></div>
   </footer>
 </body>
 </html>
