@@ -12,7 +12,7 @@
 
 x-confsafe: &confsafe
   # Immer eine veröffentlichte Version festlegen, nie "latest".
-  image: ghcr.io/powie/confsafe:0.1.0
+  image: ghcr.io/powie/confsafe:0.9.15
   # Geheimnisse: APP_KEY, CONFSAFE_MASTER_KEY, DB_PASSWORD, Mail-Zugang, OAuth.
   env_file: .env
   environment:
