@@ -4,6 +4,8 @@
 #   Merge dev -> test ->  the same; this is the tested candidate
 #   Pull request      ->  tests only
 #   test -> main (ff) ->  nothing: main is the released state, no build
+#   Manual run        ->  like a push to the chosen branch (Actions › CI ›
+#                         Run workflow), e.g. when a push did not trigger
 #
 # Each commit is built exactly once. A release (release.yml) does not build
 # again but retags the image that was built and tested for that commit, so
@@ -15,6 +17,7 @@ on:
   push:
     branches: [dev, test, main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -74,7 +77,7 @@ jobs:
   # Only commits whose tests passed get an image, so a release can rely on it.
   image:
     name: Build image
-    if: github.event_name == 'push' && (github.ref_name == 'dev' || github.ref_name == 'test')
+    if: github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'test')
     needs: [app-test, cli-test]
     runs-on: ubuntu-latest
     permissions:
