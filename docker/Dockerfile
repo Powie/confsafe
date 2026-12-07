@@ -4,7 +4,7 @@
 #
 # Configuration comes from environment variables only (no .env file in the image).
 
-FROM php:8.4-cli-bookworm AS vendor
+FROM php:8.4-cli-trixie AS vendor
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git unzip libicu-dev libzip-dev \
@@ -25,7 +25,7 @@ RUN rm -rf bootstrap/cache/*.php tests \
     && php artisan filament:assets --no-interaction
 
 
-FROM golang:1.25-alpine AS cli
+FROM golang:1.27-alpine AS cli
 
 ARG CONFSAFE_VERSION=dev
 
@@ -34,7 +34,7 @@ COPY cli/ ./
 RUN sh build.sh "$CONFSAFE_VERSION" && cp install.sh dist/
 
 
-FROM php:8.4-apache-bookworm
+FROM php:8.4-apache-trixie
 
 ARG CONFSAFE_VERSION=dev
 

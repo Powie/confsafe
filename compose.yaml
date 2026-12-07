@@ -109,7 +109,7 @@ services:
     restart: unless-stopped
 
   vite:
-    image: node:22-alpine
+    image: node:24-alpine
     working_dir: /var/www/html
     volumes:
       - ./app:/var/www/html

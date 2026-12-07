@@ -94,7 +94,7 @@ curl -H "Authorization: Bearer $CONFSAFE_TOKEN" http://localhost:8081/api/v1/obj
 The Go CLI lives in `cli/`. Go does not need to be installed locally; build and test it in a container:
 
 ```powershell
-docker run --rm -v "${PWD}/cli:/src" -w /src golang:1.25-alpine sh -c "go test ./... && sh build.sh 0.1.0"
+docker run --rm -v "${PWD}/cli:/src" -w /src golang:1.27-alpine sh -c "go test ./... && sh build.sh 0.1.0"
 ```
 
 `build.sh` cross-compiles for Linux x64/ARM64, macOS x64/ARM64 and Windows x64 into `cli/dist/` and writes `SHA256SUMS`. The production image runs the same script and serves the result together with `install.sh` under `/cli/`.
