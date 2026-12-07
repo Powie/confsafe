@@ -2,40 +2,14 @@
 
 Secure storage and management for application configuration and secrets.
 
-## Local development
+## Documentation
 
-Requirements: Docker Desktop with Docker Compose.
-
-1. Start the development stack from the repository root. The app container creates `app/.env` from the example and generates a local key on first start:
-
-   ```powershell
-   docker compose up --build
-   ```
-
-2. In another terminal, run the database migrations:
-
-   ```powershell
-   docker compose exec app php artisan migrate
-   ```
-
-3. Create the initial super admin (password: at least 16 characters):
-
-   ```powershell
-   docker compose exec app php artisan confsafe:create-super-admin
-   ```
-
-The Laravel app is served at <http://localhost:8081>, and the Vite development server is available on port `5173`.
-After creating the admin account, open <http://localhost:8081> to sign in.
-Mailpit captures outgoing development email. Open <http://localhost:8029> to view messages; Laravel sends to Mailpit over the internal Compose network.
-phpMyAdmin is available at <http://localhost:8082>. Sign in with the MariaDB credentials from `compose.yaml` (`confsafe` / `confsafe-dev-only`). It is bound to localhost only.
-
-MariaDB is reachable only inside the Compose network. Development database passwords in `compose.yaml` are for local use only and must never be reused in deployed environments.
-
-The app container reports healthy once `/up` responds; the queue worker waits for it. `/up` fails while `CONFSAFE_MASTER_KEY` is missing or invalid. In development the entrypoint generates one into `app/.env`; in production generate it with `php artisan confsafe:generate-master-key` and keep it separate from database backups.
+- [Local development](docs/development.md): development stack with Docker Compose, building the CLI
+- [Operations (German)](docs/betrieb.md): installation, upgrades, backups, master key rotation, releases
 
 ## Background jobs and mail
 
-Besides the web app, the stack runs a `queue` worker (mails, notifications) and a `scheduler` (`php artisan schedule:work`). In production, run `php artisan schedule:run` every minute (cron) and a queue worker.
+Besides the web app, CONFSAFE needs a queue worker (mails, notifications) and a scheduler. The production image runs them as separate containers with the commands `queue` and `scheduler` (see `deploy/compose.yaml`); without the image, run `php artisan schedule:run` every minute (cron) and a queue worker.
 
 Scheduled tasks:
 
@@ -86,18 +60,12 @@ Read-only API for pipelines and the CLI. Create a token on a project page (tab "
 Addresses start with the organization's short key (at most 5 characters), e.g. `acme.shop.test.ADMIN_USER`. Send the token as `Authorization: Bearer <token>`. Errors look like `{"error": {"code": "object_expired", "message": "..."}}`. Every request is recorded in the project's API access log, without content.
 
 ```bash
-curl -H "Authorization: Bearer $CONFSAFE_TOKEN" http://localhost:8081/api/v1/objects/acme.foo.dev.ADMIN_USER
+curl -H "Authorization: Bearer $CONFSAFE_TOKEN" "$CONFSAFE_URL/api/v1/objects/acme.foo.dev.ADMIN_USER"
 ```
 
 ## CLI
 
-The Go CLI lives in `cli/`. Go does not need to be installed locally; build and test it in a container:
-
-```powershell
-docker run --rm -v "${PWD}/cli:/src" -w /src golang:1.27-alpine sh -c "go test ./... && sh build.sh 0.1.0"
-```
-
-`build.sh` cross-compiles for Linux x64/ARM64, macOS x64/ARM64 and Windows x64 into `cli/dist/` and writes `SHA256SUMS`. The production image runs the same script and serves the result together with `install.sh` under `/cli/`.
+The Go CLI lives in `cli/`; building it from source is described in [docs/development.md](docs/development.md#cli).
 
 The server URL and token are read from `CONFSAFE_URL` and `CONFSAFE_TOKEN`; `--from` and `--token` override them. Prefer the environment variables: command line arguments are visible to other processes.
 
@@ -128,7 +96,7 @@ Parameter and secret lists keep several `KEY=VALUE` pairs (.env syntax) in one o
 
 ### Installing the CLI
 
-Every CONFSAFE server serves the CLI matching its own version under `/cli/`: `confsafe-linux-amd64`, `confsafe-linux-arm64`, `confsafe-darwin-amd64`, `confsafe-darwin-arm64`, `confsafe-windows-amd64.exe` and `SHA256SUMS`. No access to a package registry is needed. On Linux and macOS the installer picks the right binary, checks its checksum and installs it to `/usr/local/bin` (set `INSTALL_DIR`, e.g. `$HOME/bin`, when not running as root). It needs `curl` or `wget`. The local development stack does not serve `/cli/`; build the CLI with `build.sh` there.
+Every CONFSAFE server serves the CLI matching its own version under `/cli/`: `confsafe-linux-amd64`, `confsafe-linux-arm64`, `confsafe-darwin-amd64`, `confsafe-darwin-arm64`, `confsafe-windows-amd64.exe` and `SHA256SUMS`. No access to a package registry is needed. On Linux and macOS the installer picks the right binary, checks its checksum and installs it to `/usr/local/bin` (set `INSTALL_DIR`, e.g. `$HOME/bin`, when not running as root). It needs `curl` or `wget`.
 
 ```bash
 curl -fsSL "$CONFSAFE_URL/cli/install.sh" | sh
@@ -143,8 +111,6 @@ deploy:
     - confsafe parse myapp.envfile .env --env prod --strict
     - export DB_PASSWORD="$(confsafe get myapp.prod.DB_PASSWORD)"
 ```
-
-Stop the stack with `docker compose down`. To also remove the local database and dependency volumes, use `docker compose down --volumes`.
 
 ## Production
 
