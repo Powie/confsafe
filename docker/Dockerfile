@@ -1,6 +1,6 @@
-# Production image "confsafe-ui": web (default), queue worker or scheduler.
+# Production image ghcr.io/powie/confsafe: web (default), queue worker or scheduler.
 #
-#   docker build -f docker/Dockerfile --build-arg CONFSAFE_VERSION=1.0.0 -t confsafe-ui:1.0.0 .
+#   docker build -f docker/Dockerfile --build-arg CONFSAFE_VERSION=1.0.0 -t ghcr.io/powie/confsafe:1.0.0 .
 #
 # Configuration comes from environment variables only (no .env file in the image).
 
@@ -69,7 +69,7 @@ ENV APP_ENV=production \
     DB_CONNECTION=mysql \
     CONFSAFE_VERSION=${CONFSAFE_VERSION}
 
-LABEL org.opencontainers.image.title="confsafe-ui" \
+LABEL org.opencontainers.image.title="confsafe" \
       org.opencontainers.image.version="${CONFSAFE_VERSION}" \
       org.opencontainers.image.source="https://github.com/powie/confsafe" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later"
