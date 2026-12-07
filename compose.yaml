@@ -1,0 +1,167 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    working_dir: /var/www/html
+    volumes:
+      - ./app:/var/www/html
+      - app_vendor:/var/www/html/vendor
+    ports:
+      - "8081:8000"
+    environment:
+      APP_NAME: CONFSAFE
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8081
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: confsafe
+      DB_USERNAME: confsafe
+      DB_PASSWORD: confsafe-dev-only
+      MAIL_MAILER: smtp
+      MAIL_SCHEME: null
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      MAIL_USERNAME: ""
+      MAIL_PASSWORD: ""
+      MAIL_FROM_ADDRESS: hello@example.com
+      MAIL_FROM_NAME: CONFSAFE
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/up') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  queue:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    working_dir: /var/www/html
+    volumes:
+      - ./app:/var/www/html
+      - app_vendor:/var/www/html/vendor
+    command: ["php", "artisan", "queue:work", "--verbose", "--tries=1", "--timeout=90"]
+    environment:
+      APP_NAME: CONFSAFE
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8081
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: confsafe
+      DB_USERNAME: confsafe
+      DB_PASSWORD: confsafe-dev-only
+      MAIL_MAILER: smtp
+      MAIL_SCHEME: null
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      MAIL_USERNAME: ""
+      MAIL_PASSWORD: ""
+      MAIL_FROM_ADDRESS: hello@example.com
+      MAIL_FROM_NAME: CONFSAFE
+    depends_on:
+      app:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    working_dir: /var/www/html
+    volumes:
+      - ./app:/var/www/html
+      - app_vendor:/var/www/html/vendor
+    command: ["php", "artisan", "schedule:work"]
+    environment:
+      APP_NAME: CONFSAFE
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8081
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: confsafe
+      DB_USERNAME: confsafe
+      DB_PASSWORD: confsafe-dev-only
+      MAIL_MAILER: smtp
+      MAIL_SCHEME: null
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      MAIL_USERNAME: ""
+      MAIL_PASSWORD: ""
+      MAIL_FROM_ADDRESS: hello@example.com
+      MAIL_FROM_NAME: CONFSAFE
+    depends_on:
+      app:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  vite:
+    image: node:22-alpine
+    working_dir: /var/www/html
+    volumes:
+      - ./app:/var/www/html
+      - app_node_modules:/var/www/html/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_APP_NAME: CONFSAFE
+      APP_URL: http://localhost:8081
+    depends_on:
+      - app
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: confsafe
+      MARIADB_USER: confsafe
+      MARIADB_PASSWORD: confsafe-dev-only
+      MARIADB_ROOT_PASSWORD: confsafe-root-dev-only
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_ARBITRARY: "0"
+    ports:
+      - "127.0.0.1:8082:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    volumes:
+      - mailpit_data:/data
+    ports:
+      - "8029:8025"
+
+volumes:
+  app_vendor:
+  app_node_modules:
+  mariadb_data:
+  mailpit_data:

@@ -1,0 +1,29 @@
+# Laravel-specific rules live in app/.gitignore.
+
+# Local environment and Compose overrides
+.env
+.env.*
+!.env.example
+compose.override.yaml
+compose.override.yml
+docker-compose.override.yml
+
+# Editors and IDEs
+.idea/
+.vscode/
+.zed/
+.fleet/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local Claude Code settings
+.claude/settings.local.json
+**/.claude/settings.local.json
+
+# Logs
+*.log

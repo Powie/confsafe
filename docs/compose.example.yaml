@@ -1,0 +1,88 @@
+# CONFSAFE – Beispiel für eine Installation mit einer Compose-Datei.
+#
+# Einstellungen stehen direkt hier, Geheimnisse (Schlüssel, Passwörter) in
+# einer .env daneben. Auf den Server kopieren, alle mit "ÄNDERN" markierten
+# Werte setzen, .env aus .env.example anlegen und füllen, dann starten:
+#
+#   cp .env.example .env && chmod 600 .env
+#   docker compose up -d
+#   docker compose exec app php artisan confsafe:create-super-admin
+#
+# Persistent ist nur das Volume db_data.
+
+x-confsafe: &confsafe
+  # Immer eine veröffentlichte Version festlegen, nie "latest".
+  image: registry.example.com/confsafe/confsafe-ui:0.9.1
+  # Geheimnisse: APP_KEY, CONFSAFE_MASTER_KEY, DB_PASSWORD, Mail-Zugang, OAuth.
+  env_file: .env
+  environment:
+    # Wird im Footer angezeigt; mit der Image-Version oben gleich halten.
+    CONFSAFE_VERSION: "0.9.1"
+
+    APP_NAME: CONFSAFE
+    APP_URL: https://confsafe.example.com            # ÄNDERN – Passkeys sind an diese Domain gebunden
+    APP_LOCALE: de
+    APP_FALLBACK_LOCALE: en
+    CONFSAFE_AUTO_MIGRATE: "true"
+    TRUSTED_PROXIES: "*"
+
+    DB_HOST: db
+    DB_PORT: 3306
+    DB_DATABASE: confsafe
+    DB_USERNAME: confsafe
+
+    MAIL_MAILER: smtp
+    MAIL_HOST: smtp.example.com                      # ÄNDERN
+    MAIL_PORT: 587
+    MAIL_FROM_ADDRESS: confsafe@example.com          # ÄNDERN
+    MAIL_FROM_NAME: CONFSAFE
+
+    # Optional: Anmeldung über GitLab/GitHub für bestehende Konten (Client-IDs
+    # und Secrets in .env). Callback: <APP_URL>/oauth/callback/{gitlab|github}
+    # GITLAB_HOST: https://gitlab.com
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  app:
+    <<: *confsafe
+    command: ["web"]
+    # Nur lokal erreichbar; TLS übernimmt ein Reverse Proxy davor.
+    ports:
+      - "127.0.0.1:8080:80"
+
+  queue:
+    <<: *confsafe
+    command: ["queue"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  scheduler:
+    <<: *confsafe
+    command: ["scheduler"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: confsafe
+      MARIADB_USER: confsafe
+      # Aus .env, dasselbe Passwort wie für CONFSAFE.
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD in .env setzen}
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  db_data:

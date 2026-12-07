@@ -1,0 +1,63 @@
+# Tag vX.Y.Z on main -> retag the tested image as X.Y.Z (+ latest) and create
+# the GitHub release. Nothing is built here: the image for this commit was
+# built and tested by ci.yml on dev/test. The CLI ships in the image (/cli/).
+
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: write
+  packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/confsafe
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # A tag knows no branch. Only what came from test to main becomes a version.
+      - name: Check that the tag is on main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD; then
+            echo "::error::$GITHUB_REF_NAME is not on main - fast-forward test into main first."
+            exit 1
+          fi
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Retag the tested image
+        run: |
+          SHORT="${GITHUB_SHA::7}"
+          VERSION="${GITHUB_REF_NAME#v}"
+          docker buildx imagetools create \
+            --tag "$IMAGE:$VERSION" \
+            --tag "$IMAGE:latest" \
+            "$IMAGE:$SHORT"
+          echo "$IMAGE:$SHORT is now also $VERSION and latest"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          # checkout stores the tag without its message; fetch the annotated tag.
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          NOTES="$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")"
+          printf '%s\n\nImage: `%s:%s`\n\nThe CLI for all platforms is served by the server under `/cli/`.\n' \
+            "${NOTES:-CONFSAFE $VERSION}" "$IMAGE" "$VERSION" > release-notes.md
+          gh release create "$GITHUB_REF_NAME" --title "CONFSAFE $VERSION" --notes-file release-notes.md --verify-tag

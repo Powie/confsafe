@@ -1,0 +1,21 @@
+FROM php:8.4-cli-bookworm
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git unzip libicu-dev libzip-dev \
+    && docker-php-ext-install intl pdo_mysql zip \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+
+WORKDIR /var/www/html
+
+COPY docker/entrypoint.dev.sh /usr/local/bin/confsafe-dev-entrypoint
+RUN chmod +x /usr/local/bin/confsafe-dev-entrypoint
+
+EXPOSE 8000
+
+ENTRYPOINT ["confsafe-dev-entrypoint"]
+# "php artisan serve" only passes a whitelist of env vars to the PHP server, so the
+# DB_* settings from compose.yaml would be ignored in favour of .env. Run the
+# built-in server directly so web requests see the same environment as the CLI.
+CMD ["sh", "-c", "cd public && exec php -S 0.0.0.0:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"]
