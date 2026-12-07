@@ -40,6 +40,18 @@ class FooterTest extends TestCase
         $this->get(route('filament.admin.auth.login'))
             ->assertOk()
             ->assertSee('href="https://git.example.com/fork/confsafe"', escape: false)
+            ->assertSee('Source code')
+            ->assertDontSee('>GitHub<', escape: false)
             ->assertSee('AGPL-3.0');
+    }
+
+    public function test_footer_names_github_when_the_source_is_hosted_there(): void
+    {
+        config(['confsafe.source_url' => 'https://github.com/powie/confsafe']);
+
+        $this->get(route('filament.admin.auth.login'))
+            ->assertOk()
+            ->assertSee('href="https://github.com/powie/confsafe"', escape: false)
+            ->assertSee('>GitHub<', escape: false);
     }
 }
