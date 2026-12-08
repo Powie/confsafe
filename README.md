@@ -114,7 +114,7 @@ deploy:
 
 ## Production
 
-The production image (`docker/Dockerfile`, published as `ghcr.io/powie/confsafe:<version>`), a compose example (`deploy/`) and the pipeline (`.github/workflows/`: tests and image builds on `dev`/`test`, releases by tagging `vX.Y.Z` on `main`) are described in [docs/betrieb.md](docs/betrieb.md), together with upgrade, backup/restore, master key rotation and emergency procedures.
+The production image (`docker/Dockerfile`, published as `ghcr.io/powie/confsafe:<version>`), a compose example (`deploy/`) and the pipeline (`.github/workflows/`: tests for pull requests, image builds on `main` and `dev`, releases by tagging `vX.Y.Z` on `main`) are described in [docs/betrieb.md](docs/betrieb.md), together with upgrade, backup/restore, master key rotation and emergency procedures.
 
 ## Security
 

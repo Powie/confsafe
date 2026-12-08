@@ -1,21 +1,21 @@
-# Tests for every push and pull request; images for dev and test.
+# Tests for every push and pull request; images for main and dev.
 #
-#   Push to dev       ->  tests, build the image, push it to ghcr.io
-#   Merge dev -> test ->  the same; this is the tested candidate
 #   Pull request      ->  tests only
-#   test -> main (ff) ->  nothing: main is the released state, no build
+#   Merge into main   ->  tests, build the image, push it to ghcr.io
+#                         (:<sha>, :main); this is the release candidate
+#   Push to dev       ->  the same (:<sha>, :dev), for trying out changes
 #   Manual run        ->  like a push to the chosen branch (Actions › CI ›
 #                         Run workflow), e.g. when a push did not trigger
 #
 # Each commit is built exactly once. A release (release.yml) does not build
-# again but retags the image that was built and tested for that commit, so
-# main must be updated by fast-forward from test (a merge commit has no image).
+# again but retags the image that was built and tested for the tagged commit
+# on main.
 
 name: CI
 
 on:
   push:
-    branches: [dev, test, main]
+    branches: [dev, main]
   pull_request:
   workflow_dispatch:
 
@@ -77,7 +77,7 @@ jobs:
   # Only commits whose tests passed get an image, so a release can rely on it.
   image:
     name: Build image
-    if: github.event_name != 'pull_request' && (github.ref_name == 'dev' || github.ref_name == 'test')
+    if: github.event_name != 'pull_request' && (github.ref_name == 'main' || github.ref_name == 'dev')
     needs: [app-test, cli-test]
     runs-on: ubuntu-latest
     permissions:

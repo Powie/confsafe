@@ -121,22 +121,25 @@ Die Pipeline liegt in `.github/workflows/` (GitHub Actions). Ablauf:
 
 | Ereignis | Workflow |
 | --- | --- |
-| Push auf `dev` | `ci.yml`: Tests, danach Image bauen und nach `ghcr.io/powie/confsafe` pushen (`:<sha>`, `:dev`) |
-| Merge `dev` → `test` | dasselbe (`:<sha>`, `:test`); das ist der geprüfte Kandidat |
-| Pull Request | `ci.yml`: nur Tests, kein Image |
-| `test` → `main` (Fast-forward) | nichts – `main` ist der freigegebene Stand |
-| Tag `vX.Y.Z` auf `main` | `release.yml`: geprüftes Image umtaggen (`:X.Y.Z`, `:latest`), GitHub-Release anlegen |
+| Pull Request auf `main` | `ci.yml`: nur Tests, kein Image |
+| Merge in `main` | `ci.yml`: Tests, danach Image bauen und nach `ghcr.io/powie/confsafe` pushen (`:<sha>`, `:main`); das ist der Release-Kandidat |
+| Push auf `dev` | dasselbe (`:<sha>`, `:dev`), zum Ausprobieren |
+| Tag `vX.Y.Z` auf einen Commit von `main` | `release.yml`: Image dieses Commits umtaggen (`:X.Y.Z`, `:latest`), GitHub-Release anlegen |
 
-`<sha>` sind die ersten sieben Zeichen des Commit-SHA. Gebaut wird je Commit genau einmal und nur, wenn die Tests grün sind. Ein Release baut nicht neu, sondern taggt das Image um, das für diesen Commit gebaut und getestet wurde. Deshalb muss `main` per Fast-forward von `test` kommen: Ein Merge-Commit hätte einen SHA ohne Image. Ein Tag, der nicht auf `main` liegt, wird abgelehnt.
+`<sha>` sind die ersten sieben Zeichen des Commit-SHA. Gebaut wird je Commit genau einmal und nur, wenn die Tests grün sind. Ein Release baut nicht neu, sondern taggt das Image um, das beim Merge für genau diesen Commit gebaut und getestet wurde. Ein Tag, der nicht auf `main` liegt, wird abgelehnt; ebenso ein Tag, dessen Commit (noch) kein Image hat. Läuft die CI für den Commit noch, den Release-Lauf danach unter *Actions* erneut starten.
+
+Änderungen kommen nur per Pull Request auf `main` (Ruleset mit den Pflicht-Checks „App tests“ und „CLI tests“). Release:
 
 ```bash
-git checkout main && git merge --ff-only test && git push origin main
+git fetch origin && git checkout origin/main   # der Stand, dessen CI-Lauf grün ist
 git tag -a v1.0.0 -m "Release Notes"
 git push origin v1.0.0
 ```
 
-Zugangsdaten sind nicht nötig: Die Workflows melden sich mit dem automatischen `GITHUB_TOKEN` an der GitHub Container Registry an (Berechtigung `packages: write`). Nach dem ersten Push das Paket `confsafe` unter *Packages › Package settings* auf *Public* stellen, damit Images ohne Anmeldung gezogen werden können. Damit nur Berechtigte Releases auslösen, sollten `main` und die Tags `v*` per Ruleset geschützt sein (*Settings › Rules › Rulesets*).
+Releases nur per Tag anlegen, nicht über „Draft a new release“: Der Workflow legt das GitHub-Release selbst an und bricht ab, wenn es schon existiert. Tags `v*` sind per Ruleset geschützt.
+
+Zugangsdaten sind nicht nötig: Die Workflows melden sich mit dem automatischen `GITHUB_TOKEN` an der GitHub Container Registry an (Berechtigung `packages: write`). Das Paket `confsafe` muss unter *Packages › Package settings* auf *Public* stehen, damit Images ohne Anmeldung gezogen werden können.
 
 Ein Tag verwendet immer die Workflow-Dateien seines eigenen Commits. Fehlgeschlagene Läufe lassen sich unter *Actions* erneut starten; nach Änderungen am Workflow ist ein neuer Tag nötig.
 
-Die CLI ist Teil des Images: Der Image-Build kompiliert sie für alle Plattformen mit derselben Version wie der Server (`CONFSAFE_VERSION`, bei Builds aus `dev`/`test` also der Commit-SHA). Jeder Server liefert sie unter `/cli/` aus, zusammen mit `SHA256SUMS` und dem Installer `install.sh` (siehe README). Separate Downloads gibt es nicht.
+Die CLI ist Teil des Images: Der Image-Build kompiliert sie für alle Plattformen mit derselben Version wie der Server (`CONFSAFE_VERSION`, bei Builds aus `main`/`dev` also der Commit-SHA). Jeder Server liefert sie unter `/cli/` aus, zusammen mit `SHA256SUMS` und dem Installer `install.sh` (siehe README). Separate Downloads gibt es nicht.
