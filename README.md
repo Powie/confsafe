@@ -6,6 +6,7 @@ Secure storage and management for application configuration and secrets.
 
 - [Local development](docs/development.md): development stack with Docker Compose, building the CLI
 - [Operations (German)](docs/betrieb.md): installation, upgrades, backups, master key rotation, releases
+- [Komodo integration](docs/komodo.md): secrets for Komodo stacks, fetched at deploy time or synced into Komodo variables
 
 ## Background jobs and mail
 
