@@ -7,7 +7,7 @@ CONFSAFE wird als Monorepo mit zwei separat baubaren Komponenten umgesetzt:
 - `app/`: Laravel-Anwendung mit Filament-Admin-UI und HTTP-API
 - `cli/`: plattformübergreifendes Go-CLI
 - `docker/`: Compose- und Container-Konfiguration
-- `docs/`: Spezifikation, Installations- und Nutzungsdokumentation
+- `docs/`: Installations- und Nutzungsdokumentation
 
 Die Umsetzung erfolgt in kleinen Phasen. Sicherheitsfundamente und Datenmodell kommen vor Komfortfunktionen.
 
